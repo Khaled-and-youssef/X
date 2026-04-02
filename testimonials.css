@@ -1,0 +1,41 @@
+.testimonials-hero {
+  background: linear-gradient(to left,#0f766e,#0284c7);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.testimonials-hero h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.testimonials-section {
+  padding: 60px 0;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 25px;
+}
+
+.testimonial-card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.1);
+  text-align: center;
+}
+
+.testimonial-card p {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333;
+  font-style: italic;
+}
+
+.testimonial-card span {
+  font-weight: bold;
+  color: #0f766e;
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد | د. وليد سالم</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="booking.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="container top-bar__inner">
+    <div class="top-bar__contact">
+      <span>☎ 0100 000 0000</span>
+      <span>📍 القاهرة - مصر</span>
+    </div>
+    <div class="top-bar__cta">
+      <a href="booking.html" class="btn btn--small">احجز موعدك الآن</a>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <div class="navbar__brand">
+      <span class="navbar__logo-circle">WS</span>
+      <div>
+        <span class="navbar__title">د. وليد سالم</span>
+        <span class="navbar__subtitle">أخصائي العلاج الطبيعي</span>
+      </div>
+    </div>
+
+    <button class="navbar__toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+      <span class="sr-only">فتح القائمة</span>
+      <span class="navbar__toggle-lines" aria-hidden="true"></span>
+    </button>
+
+    <ul class="navbar__links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">عن الدكتور</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="clinic.html">العيادة</a></li>
+      <li><a href="media.html">فيديوهات</a></li>
+      <li><a href="testimonials.html">آراء المرضى</a></li>
+      <li><a href="booking.html">حجز موعد</a></li>
+      <li><a href="contact.html">تواصل</a></li>
+    </ul>
+  </div>
+
+  <div class="navbar__mobile" id="nav-links" hidden>
+    <div class="container">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن الدكتور</a>
+      <a href="services.html">الخدمات</a>
+      <a href="clinic.html">العيادة</a>
+      <a href="media.html">فيديوهات</a>
+      <a href="testimonials.html">آراء المرضى</a>
+      <a href="booking.html">حجز موعد</a>
+      <a href="contact.html">تواصل</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="booking-section">
+    <div class="container">
+      <h1>حجز موعد</h1>
+      <p>املأ النموذج أدناه وسنتواصل معك لتأكيد موعدك في أقرب وقت ممكن.</p>
+
+      <form id="booking-form" class="form" method="post" action="api/book.php" novalidate>
+        <input type="text" name="company" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form__field">
+          <label for="name">الاسم الكامل</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="form__field">
+          <label for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+
+        <div class="form__field">
+          <label for="service">نوع الحالة / الخدمة</label>
+          <select id="service" name="service" required>
+            <option value="">اختر من القائمة</option>
+            <option>آلام الظهر والرقبة</option>
+            <option>خشونة الركبة والمفاصل</option>
+            <option>تأهيل ما بعد العمليات</option>
+            <option>إصابات رياضية</option>
+            <option>خدمة أخرى</option>
+          </select>
+        </div>
+
+        <div class="form__field form__field--inline">
+          <div>
+            <label for="date">تاريخ مناسب</label>
+            <input type="date" id="date" name="date" />
+          </div>
+          <div>
+            <label for="time">وقت مناسب</label>
+            <input type="time" id="time" name="time" />
+          </div>
+        </div>
+
+        <div class="form__field">
+          <label for="message">ملاحظات إضافية</label>
+          <textarea id="message" name="message" rows="4" placeholder="اكتب أي تفاصيل إضافية عن حالتك"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--full" data-submit>إرسال طلب الحجز</button>
+
+        <p id="booking-error" class="form__error" hidden>حصلت مشكلة أثناء الإرسال. جرّب مرة ثانية.</p>
+        <p id="booking-success" class="form__success" hidden>
+          تم استلام طلبك بنجاح، سيتم التواصل معك قريبًا لتأكيد الموعد.
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© <span id="year"></span> د. وليد سالم - جميع الحقوق محفوظة.</p>
+    <p class="footer__note">تم تصميم هذا الموقع ليكون واجهة تعريفية إلكترونية بسيطة.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="booking.js"></script>
+
+</body>
+</html>
